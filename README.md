@@ -1,3 +1,1 @@
-# upfinity-site
-
-Hello World
+# upfinity-team
