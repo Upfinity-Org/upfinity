@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://upfinityteam.netlify.app/*"
+  to = "https://upfinityteam.com/:splat"
+  status = 301
+  force = true
