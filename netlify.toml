@@ -3,16 +3,3 @@
   to = "https://upfinityteam.com/:splat"
   status = 301
   force = true
-
-# old pages now live as sections of the one-page site
-[[redirects]]
-  from = "/contact.html"
-  to = "https://upfinityteam.com/#contact"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/faq.html"
-  to = "https://upfinityteam.com/#faq"
-  status = 301
-  force = true

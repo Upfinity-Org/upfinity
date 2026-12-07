@@ -1,6 +1,6 @@
-/** Tailwind build config. Run `npm run build` after changing classes in index.html or js/main.js. */
+/** Tailwind build config. Run `npm run build` after changing classes in any .html page or js/*.js. */
 module.exports = {
-  content: ['./index.html', './js/**/*.js'],
+  content: ['./*.html', './js/**/*.js'],
   darkMode: 'class',
   theme: { extend: {
     colors: { blue: { DEFAULT: '#217fd9', ice: '#6cc0ff', deep: '#0b3f7a' } },

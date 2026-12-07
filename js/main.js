@@ -1,8 +1,9 @@
-// Upfinity: page interactions (theme, smooth scroll, animations, plan builder, payment, X-Ray form)
+// Upfinity: page interactions (theme, smooth scroll, animations, plan builder, quote form shortcuts, X-Ray form). The form itself is js/form.js
 let lenis = null;
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
 $('#y').textContent = new Date().getFullYear();
+const PHONE = '9342099436'; // WhatsApp number used by the X-Ray request
 
 // theme
 const tb = $('#theme'), syncTheme = () => { const d = document.documentElement.classList.contains('dark'); tb.setAttribute('aria-pressed', d); tb.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); };
@@ -15,6 +16,9 @@ mb.onclick = () => { const open = !mm.classList.toggle('hidden'); mb.setAttribut
 mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.add('hidden'); mb.setAttribute('aria-expanded', false); lenis?.start(); }));
 addEventListener('keydown', e => e.key === 'Escape' && !mm.classList.contains('hidden') && mb.click());
 
+// hero background video: reduced-motion visitors get the still gradient instead
+const hv = $('#heroVideo'); if (hv && reduce) hv.pause();
+
 // theme and menu above work without GSAP; stop here if the libraries did not load
 if (!window.gsap || !window.ScrollTrigger) { document.getElementById('loader')?.remove(); throw new Error('GSAP failed to load'); }
 gsap.registerPlugin(ScrollTrigger);
@@ -24,8 +28,6 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(
 
 // loader -> hero
 const lo = { n: 0 }, seen = sessionStorage.getItem('upf-seen'), k = seen ? .5 : 1; sessionStorage.setItem('upf-seen', 1); // repeat visits play a shorter loader instead of skipping it
-// split headline words into letters for a staggered reveal
-$$('.split').forEach(el => el.innerHTML = el.textContent.split('').map(c => c === ' ' ? ' ' : '<span class="ch inline-block">' + c + '</span>').join(''));
 const tl = gsap.timeline();
 if (!reduce) tl.from('.ld-logo', { scale: .6, opacity: 0, duration: 1 * k, ease: 'back.out(2)' })
   .to('#ldWords', { yPercent: -80, duration: 3 * k, ease: 'steps(4)' }, '<')
@@ -33,22 +35,7 @@ if (!reduce) tl.from('.ld-logo', { scale: .6, opacity: 0, duration: 1 * k, ease:
 tl.to('#ldInner', { opacity: 0, y: -20, duration: reduce ? .01 : .6 }, reduce ? '+=0' : '+=.4')
   .to('.ld-panel:first-child', { yPercent: -100, duration: reduce ? .01 : 1.3, ease: 'expo.inOut' })
   .to('.ld-panel:nth-child(2)', { yPercent: 100, duration: reduce ? .01 : 1.3, ease: 'expo.inOut' }, '<')
-  .from('.hero-line', { yPercent: 110, duration: reduce ? 0 : 1, stagger: .08, ease: 'expo.out' }, '-=.5')
-  .from('#heroTitle .ch', { opacity: 0, filter: 'blur(12px)', duration: reduce ? 0 : .8, stagger: .018, ease: 'power2.out' }, '<')
-  .from('.hero-fade', { opacity: 0, y: 24, duration: reduce ? 0 : .9, stagger: .1 }, '-=.7')
   .set('#loader', { display: 'none' });
-if (!reduce) tl.from('.hero-phone', { y: 80, opacity: 0, rotate: 10, duration: 1.4, ease: 'expo.out' }, '-=1')
-  .from('.notif', { scale: .6, opacity: 0, duration: .7, stagger: .35, ease: 'back.out(1.8)' }, '<.6');
-// hero text drifts up and fades as you scroll away
-if (!reduce) gsap.to('#heroTitle', { yPercent: -18, opacity: .25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-// hero phone + notifications
-if (!reduce) { gsap.to('.hero-phone', { y: -14, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: tl.duration() });
-  gsap.to('.hero-phone', { yPercent: 20, ease: 'none', scrollTrigger: { trigger: '.hero-phone', start: 'top top', scrub: true } }); }
-
-// WhatsApp card types messages
-const msgs = ['"Open today?"', '"Do you deliver?"', '"Price for this?"']; let mi = 0;
-if (!reduce) setInterval(() => { if (document.hidden) return; const el = $('#typed'); gsap.to(el, { opacity: 0, y: -8, duration: .3, onComplete: () => { el.textContent = msgs[++mi % msgs.length]; gsap.fromTo(el, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3 }); } }); }, 2600);
 
 // manifesto words light up
 const m = $('#manifesto'); m.innerHTML = m.textContent.trim().split(/\s+/).map(w => `<span class="word">${w}</span>`).join(' ');
@@ -100,16 +87,9 @@ const build = () => { const s = new Set([...$$('.need:checked')].map(i => i.valu
 $$('.need').forEach(i => i.addEventListener('change', build)); build();
 console.assert(/₹/.test($('#bPrice').textContent) && $('#bNote').textContent, 'plan builder: price or note not found in the pricing cards');
 
-// plan -> payment
-$$('.pick').forEach(a => a.addEventListener('click', () => { const p = a.dataset.plan; $('#chosenPlan').textContent = p;
-  $('#waPay').href = 'https://wa.me/91' + PHONE + '?text=' + encodeURIComponent('Hi Upfinity! I paid the ₹500 deposit for the ' + p + ' plan. Screenshot attached.');
-  gsap.fromTo('#pay', { boxShadow: '0 0 0 3px #217fd9' }, { boxShadow: '0 0 0 0px #217fd9', duration: 2, delay: .8 }); }));
-
-// copy UPI (same number as WhatsApp)
-const PHONE = '9342099436';
-$('#copy').onclick = async e => { const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(PHONE); b.textContent = 'Copied ✓'; } catch { b.textContent = PHONE; }
-  setTimeout(() => b.textContent = 'Copy UPI number', 2000); };
+// plan buttons -> quote form: preselect the plan and flash the form
+$$('.pick').forEach(a => a.addEventListener('click', () => { const sel = $('#q-plan'); if (sel) sel.value = a.dataset.plan;
+  gsap.fromTo('#quote', { boxShadow: '0 0 0 3px #217fd9' }, { boxShadow: '0 0 0 0px #217fd9', duration: 2, delay: .8 }); }));
 
 // X-Ray: check, animate scan, send the request on WhatsApp
 $('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').value.trim(), err = $('#xrayErr');
@@ -123,7 +103,7 @@ $('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').v
 
 // progress, mobile bar, active nav
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { $('#progress').style.transform = 'scaleX(' + s.progress + ')'; $('#mBar').style.transform = scrollY > innerHeight * .7 ? 'translateY(0)' : ''; } });
-$$('.navlink').forEach(l => ScrollTrigger.create({ trigger: l.getAttribute('href'), start: 'top 50%', end: 'bottom 50%', onToggle: s => l.classList.toggle('on', s.isActive) }));
+$$('.navlink').forEach(l => { const h = l.getAttribute('href'); if (h && h[0] === '#') ScrollTrigger.create({ trigger: h, start: 'top 50%', end: 'bottom 50%', onToggle: s => l.classList.toggle('on', s.isActive) }); });
 
 // floating nav: shadow once scrolled, hides on scroll down, returns on scroll up
 let lastY = 0; const nav = $('#nav');
@@ -134,12 +114,6 @@ addEventListener('scroll', () => { const y = scrollY, n = nav; n.classList.toggl
 const tick = () => { const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); $('#clock').textContent = t + ' IST'; $('#clock2').textContent = t; };
 tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, 60000 - Date.now() % 60000); // ticks on the minute
 
-// hero: spotlight + phone tilt follow the pointer
-if (fine && !reduce) { const hero = $('#hero'), ph = $('.phone-tilt');
-  hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-    hero.style.setProperty('--hx', x * 100 + '%'); hero.style.setProperty('--hy', y * 100 + '%');
-    ph.style.transform = 'perspective(900px) rotateY(' + (x - .5) * 18 + 'deg) rotateX(' + (.5 - y) * 12 + 'deg) rotate(4deg)'; });
-  hero.addEventListener('pointerleave', () => ph.style.transform = ''); }
 
 // before/after: sweep once on first view so people know it moves
 const setBA = v => { $('#before').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; $('#handle').style.left = v + '%'; $('#baRange').value = v; };

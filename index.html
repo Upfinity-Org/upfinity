@@ -8,9 +8,10 @@
 <meta property="og:title" content="Upfinity · The web team that stays after launch" />
 <meta property="og:description" content="Websites from ₹3,599. Google, Ads and Instagram, run by one team." />
 <meta property="og:image" content="https://upfinityteam.com/assets/brand/logo.png" />
+<link rel="canonical" href="https://upfinityteam.com/" />
 <link rel="icon" href="assets/brand/favicon.png" />
 <!-- prices here must match the pricing cards (the plan builder reads the cards) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Upfinity","url":"https://upfinityteam.com/","logo":"https://upfinityteam.com/assets/brand/logo.png","email":"upfinity.help@gmail.com","telephone":"+91-9342099436","areaServed":"Worldwide","sameAs":["https://www.instagram.com/upfinity_team/"],"makesOffer":[{"@type":"Offer","name":"Starter Website","price":"3599","priceCurrency":"INR"},{"@type":"Offer","name":"Growth","price":"4649","priceCurrency":"INR"},{"@type":"Offer","name":"E-commerce","priceSpecification":{"@type":"PriceSpecification","minPrice":"7399","maxPrice":"8449","priceCurrency":"INR"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Upfinity","url":"https://upfinityteam.com/","logo":"https://upfinityteam.com/assets/brand/logo.png","email":"upfinity.team@gmail.com","telephone":"+91-9342099436","areaServed":"Worldwide","sameAs":["https://www.instagram.com/upfinity_team/"],"makesOffer":[{"@type":"Offer","name":"Starter Website","price":"3599","priceCurrency":"INR"},{"@type":"Offer","name":"Growth","price":"4649","priceCurrency":"INR"},{"@type":"Offer","name":"E-commerce","priceSpecification":{"@type":"PriceSpecification","minPrice":"7399","maxPrice":"8449","priceCurrency":"INR"}}]}</script>
 <!-- theme before first paint: saved choice, else the device setting -->
 <script>(function(){var t=localStorage.getItem('upf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,6 +63,7 @@
       <li><a class="navlink rounded-full px-4 py-2 transition hover:bg-[var(--soft)]" href="#process">Process</a></li>
       <li><a class="navlink rounded-full px-4 py-2 transition hover:bg-[var(--soft)]" href="#pricing">Pricing</a></li>
       <li><a class="navlink rounded-full px-4 py-2 transition hover:bg-[var(--soft)]" href="#faq">FAQ</a></li>
+      <li><a class="rounded-full px-4 py-2 transition hover:bg-[var(--soft)]" href="contact.html">Contact</a></li>
     </ul>
     <div class="flex items-center gap-2">
       <span class="hidden items-center gap-2 pr-2 font-mono text-xs sub lg:flex"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 blink"></span><span id="clock">IST</span></span>
@@ -75,56 +77,42 @@
     </div>
   </nav>
   <div id="mMenu" class="hidden border-t bl px-6 py-5 md:hidden">
-    <ul class="space-y-1 text-3xl tracking-[-.04em]"><li><a class="block py-2" href="#services">Services</a></li><li><a class="block py-2" href="#work">Work</a></li><li><a class="block py-2" href="#process">Process</a></li><li><a class="block py-2" href="#pricing">Pricing</a></li><li><a class="block py-2" href="#faq">FAQ</a></li></ul>
+    <ul class="space-y-1 text-3xl tracking-[-.04em]"><li><a class="block py-2" href="#services">Services</a></li><li><a class="block py-2" href="#work">Work</a></li><li><a class="block py-2" href="#process">Process</a></li><li><a class="block py-2" href="#pricing">Pricing</a></li><li><a class="block py-2" href="#faq">FAQ</a></li><li><a class="block py-2" href="contact.html">Contact</a></li></ul>
   </div>
 </header>
 
 <main id="main">
 <!-- ============ HERO ============ -->
-<section id="hero" class="relative overflow-hidden">
-  <div class="hero-spot pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="mesh" aria-hidden="true"></div><div class="grid-lines absolute inset-0" aria-hidden="true"></div><div class="hero-fadeout" aria-hidden="true"></div>
+<!-- Background video: put your file at assets/video/hero-bg.mp4 (nothing else to change).
+     Tips: 1920x1080, H.264, no audio, ideally under 8 MB. Until the file exists the hero shows the dark gradient fallback. -->
+<section id="hero" class="hero relative overflow-hidden">
+  <div class="hero-media" aria-hidden="true">
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata">
+      <source src="assets/video/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-fadeout" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-7xl px-6 pb-20 pt-16 md:pt-24">
-    <div class="hero-phone pointer-events-none absolute right-6 top-24 z-10 hidden w-[290px] xl:block" aria-hidden="true">
-      <div class="phone-tilt rotate-[4deg] rounded-[44px] border bl bg-[#060708] p-2.5 shadow-[0_60px_120px_-30px_rgba(33,127,217,.55)]">
-        <div class="relative overflow-hidden rounded-[36px] bg-white text-black">
-          <div class="mx-auto mt-2 h-6 w-24 rounded-full bg-black"></div>
-          <div class="px-5 pb-6 pt-5">
-            <p class="font-mono text-[10px] tracking-widest text-black/40">YOURBUSINESS.COM</p>
-            <p class="mt-3 text-[34px] leading-[.95] tracking-[-.05em]">Fresh every<br><span class="font-serif italic text-blue">morning.</span></p>
-            <div class="mt-5 grid aspect-[4/3] grid-cols-2 gap-2"><div class="flex flex-col justify-end rounded-2xl bg-gradient-to-br from-blue-ice to-blue p-3 text-white"><b class="text-sm">Sourdough</b><span class="text-xs text-white/80">₹120</span></div><div class="grid grid-rows-2 gap-2"><div class="flex items-end rounded-2xl bg-black/5 p-3 text-xs"><span><b>Croissant</b> · ₹60</span></div><div class="flex items-end rounded-2xl bg-blue-deep p-3 text-xs text-white"><span><b>Cakes</b> · order</span></div></div></div>
-            <div class="mt-4 grid grid-cols-2 gap-2 text-xs"><span class="rounded-full bg-blue py-2.5 text-center text-white">Call now</span><span class="rounded-full border border-black/15 py-2.5 text-center">WhatsApp</span></div>
-            <div class="mt-4 flex items-center gap-2 rounded-xl bg-black/5 p-3 text-xs"><img src="assets/icons/google-maps.svg" class="h-4" alt="">Open now · Get directions</div>
-          </div>
-        </div>
-      </div>
-      <div class="notif absolute -left-52 -top-4 flex w-64 items-center gap-3 rounded-2xl border bl p-3 shadow-xl backdrop-blur-xl" style="background:color-mix(in srgb,var(--card) 85%,transparent)"><img src="assets/icons/whatsapp.svg" class="h-8" alt=""><div class="text-sm"><b>New WhatsApp enquiry</b><p class="text-xs sub">"Do you deliver today?"</p></div></div>
-      <div class="notif absolute -left-56 top-[56%] flex w-64 items-center gap-3 rounded-2xl border bl p-3 shadow-xl backdrop-blur-xl" style="background:color-mix(in srgb,var(--card) 85%,transparent)"><img src="assets/icons/google-maps.svg" class="h-8" alt=""><div class="text-sm"><b>Found on Google Maps</b><p class="text-xs sub">"bakery near me"</p></div></div>
-      <div class="notif absolute -bottom-6 -right-2 flex items-center gap-3 rounded-2xl bg-blue p-3 pr-5 text-white shadow-xl"><span class="grid h-8 w-8 place-items-center rounded-full bg-white/20">↗</span><div class="text-sm"><b>Site is live</b><p class="text-xs text-white/75">Week 3 · sample</p></div></div>
-    </div>
-    <div class="hero-fade flex justify-between"><p class="label">Web studio · India → Worldwide</p><p class="label hidden md:block xl:hidden">Websites · Google · Growth</p></div>
-    <h1 id="heroTitle" class="mt-10 text-[clamp(3.3rem,10vw,10.5rem)] leading-[.86] xl:max-w-[70%] xl:text-[7.4rem]">
-      <span class="mask"><span class="hero-line split">The web team</span></span>
-      <span class="mask"><span class="hero-line"><span class="split">that</span> <span class="it shine">stays</span></span></span>
-      <span class="mask"><span class="hero-line split">after launch.</span></span>
-    </h1>
-    <div class="mt-14 grid items-end gap-10 md:grid-cols-12 xl:mt-10 xl:max-w-[62%] xl:grid-cols-1 xl:gap-8">
-      <p class="hero-fade text-xl mute md:col-span-5">We design your website, put you on Google, run your ads and Instagram, then keep improving it every month. For shops, clinics and startups, in India and abroad.</p>
-      <div class="hero-fade flex flex-wrap gap-3 md:col-span-7 md:justify-end xl:justify-start">
-        <a href="#pricing" class="magnetic btn btn-k h-14 pl-6 pr-2 text-lg">Start a project <span class="ar" aria-hidden="true">↗</span></a>
-        <a href="#xray" class="magnetic btn btn-l h-14 px-6 text-lg">Free Digital X-Ray</a>
-        <p class="flex w-full items-center gap-3 text-sm sub md:justify-end xl:justify-start"><span class="flex -space-x-1.5"><img src="assets/icons/google-icon.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""><img src="assets/icons/instagram.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""><img src="assets/icons/whatsapp.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""></span>Live in 2–4 weeks · from ₹3,599</p>
+    <div class="flex justify-between"><p class="label">Web studio · India → Worldwide</p><p class="label hidden md:block">Websites · Google · Growth</p></div>
+    <h1 id="heroTitle" class="mt-10 max-w-6xl text-[clamp(3.3rem,10vw,10.5rem)] leading-[.86] xl:text-[7.4rem]">The web team <span class="it">that stays</span> after launch.</h1>
+    <div class="mt-12 grid items-end gap-10 md:grid-cols-12 xl:mt-10">
+      <p class="text-xl mute md:col-span-5">We design your website, put you on Google, run your ads and Instagram, then keep improving it every month. For shops, clinics and startups, in India and abroad.</p>
+      <div class="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
+        <a href="#pricing" class="btn hero-btn-primary h-14 pl-6 pr-2 text-lg">Start a project <span class="ar" aria-hidden="true">↗</span></a>
+        <a href="#xray" class="btn hero-btn-ghost h-14 px-6 text-lg">Free Digital X-Ray</a>
+        <p class="flex w-full items-center gap-3 text-sm sub md:justify-end"><span class="flex -space-x-1.5"><img src="assets/icons/google-icon.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""><img src="assets/icons/instagram.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""><img src="assets/icons/whatsapp.svg" class="h-6 rounded-full border bl bg-white p-1" alt=""></span>Live in 2–4 weeks · from ₹3,599</p>
       </div>
     </div>
-    <div class="hero-fade relative mt-16 overflow-hidden border-y bl py-4" aria-label="Services: websites, Google Maps, Google Ads, Instagram, logos and online stores">
-      <div class="marquee gap-8 font-mono text-sm uppercase tracking-[.2em] sub" style="animation-duration:30s" aria-hidden="true"><span>Websites</span><span class="text-blue">✦</span><span>Google Maps</span><span class="text-blue">✦</span><span>Google Ads</span><span class="text-blue">✦</span><span>Instagram</span><span class="text-blue">✦</span><span>Logos &amp; posters</span><span class="text-blue">✦</span><span>Online stores</span><span class="text-blue">✦</span><span>Websites</span><span class="text-blue">✦</span><span>Google Maps</span><span class="text-blue">✦</span><span>Google Ads</span><span class="text-blue">✦</span><span>Instagram</span><span class="text-blue">✦</span><span>Logos &amp; posters</span><span class="text-blue">✦</span><span>Online stores</span><span class="text-blue">✦</span></div>
-    </div>
-    <!-- live status board -->
-    <div class="hero-fade cross mt-20 grid gap-px overflow-hidden rounded-[28px] border bl md:grid-cols-4" style="background:var(--line)" aria-label="What we set up for a client" role="img">
+    <ul class="mt-16 flex flex-wrap items-center gap-x-6 gap-y-2 border-y bl py-4 font-mono text-sm uppercase tracking-[.2em] sub" aria-label="Services: websites, Google Maps, Google Ads, Instagram, logos and online stores">
+      <li>Websites</li><li class="text-blue" aria-hidden="true">❃</li><li>Google Maps</li><li class="text-blue" aria-hidden="true">❃</li><li>Google Ads</li><li class="text-blue" aria-hidden="true">❃</li><li>Instagram</li><li class="text-blue" aria-hidden="true">❃</li><li>Logos &amp; posters</li><li class="text-blue" aria-hidden="true">❃</li><li>Online stores</li>
+    </ul>
+    <!-- what we set up for a client -->
+    <div class="hero-board cross mt-20 grid gap-px overflow-hidden rounded-[28px] border bl md:grid-cols-4" aria-label="What we set up for a client" role="img">
       <div class="bgc p-6"><div class="flex items-center justify-between"><span class="label">Website</span><span class="h-2 w-2 rounded-full bg-emerald-500"></span></div><p class="mt-6 font-mono text-sm sub">yourbusiness.com</p><p class="mt-1 text-2xl tracking-[-.04em]">Live <span class="sub">· mobile-ready</span></p></div>
       <div class="bgc p-6"><div class="flex items-center justify-between"><span class="label">Google Maps</span><img src="assets/icons/google-maps.svg" class="h-5" alt=""></div><p class="mt-6 font-mono text-sm sub">"shop near me"</p><p class="mt-1 text-2xl tracking-[-.04em]">Listed <span class="sub">· open now</span></p></div>
       <div class="bgc p-6"><div class="flex items-center justify-between"><span class="label">Google Ads</span><img src="assets/icons/google-ads.svg" class="h-5" alt=""></div><p class="mt-6 font-mono text-sm sub">campaign</p><p class="mt-1 text-2xl tracking-[-.04em]">Running <span class="sub">· tracked</span></p></div>
-      <div class="bgc p-6"><div class="flex items-center justify-between"><span class="label">WhatsApp</span><img src="assets/icons/whatsapp.svg" class="h-5" alt=""></div><p class="mt-6 font-mono text-sm sub">new message</p><p id="typed" class="mt-1 text-2xl tracking-[-.04em]">"Open today?"</p></div>
+      <div class="bgc p-6"><div class="flex items-center justify-between"><span class="label">WhatsApp</span><img src="assets/icons/whatsapp.svg" class="h-5" alt=""></div><p class="mt-6 font-mono text-sm sub">new message</p><p class="mt-1 text-2xl tracking-[-.04em]">"Open today?"</p></div>
     </div>
   </div>
 </section>
@@ -253,7 +241,7 @@
           <div class="grid h-32 w-32 place-items-center rounded-3xl bg-black"><img loading="lazy" src="assets/brand/logo.png" class="h-12" alt=""></div>
           <div class="grid h-32 w-32 place-items-center rounded-full bg-white font-serif text-6xl italic text-black">Aa</div>
           <div class="grid h-32 w-32 place-items-center rounded-3xl border-2 border-white text-3xl font-semibold tracking-tight">SALE</div>
-          <div class="grid h-32 w-32 place-items-center rounded-3xl bg-white/15 text-5xl backdrop-blur">✦</div>
+          <div class="grid h-32 w-32 place-items-center rounded-3xl bg-white/15 text-5xl backdrop-blur">❃</div>
         </div>
       </div>
     </article>
@@ -263,8 +251,8 @@
 <!-- ============ TOOLS STRIP ============ -->
 <div class="overflow-hidden border-y bl py-8" aria-label="Platforms we set up">
   <div class="marquee items-center gap-14 text-3xl tracking-[-.04em] mute">
-    <span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-icon.svg" class="h-8" alt="">Google Search</span><span class="text-blue">✦</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-maps.svg" class="h-8" alt="">Google Maps</span><span class="text-blue">✦</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-ads.svg" class="h-8" alt="">Google Ads</span><span class="text-blue">✦</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/instagram.svg" class="h-8" alt="">Instagram</span><span class="text-blue">✦</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/whatsapp.svg" class="h-8" alt="">WhatsApp</span><span class="text-blue">✦</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-pay.svg" class="h-7" alt="">UPI</span><span class="text-blue">✦</span>
-    <span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-icon.svg" class="h-8" alt="">Google Search</span><span class="text-blue">✦</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-maps.svg" class="h-8" alt="">Google Maps</span><span class="text-blue">✦</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-ads.svg" class="h-8" alt="">Google Ads</span><span class="text-blue">✦</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/instagram.svg" class="h-8" alt="">Instagram</span><span class="text-blue">✦</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/whatsapp.svg" class="h-8" alt="">WhatsApp</span><span class="text-blue">✦</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-pay.svg" class="h-7" alt="">UPI</span><span class="text-blue">✦</span>
+    <span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-icon.svg" class="h-8" alt="">Google Search</span><span class="text-blue">❃</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-maps.svg" class="h-8" alt="">Google Maps</span><span class="text-blue">❃</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-ads.svg" class="h-8" alt="">Google Ads</span><span class="text-blue">❃</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/instagram.svg" class="h-8" alt="">Instagram</span><span class="text-blue">❃</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/whatsapp.svg" class="h-8" alt="">WhatsApp</span><span class="text-blue">❃</span><span class="flex items-center gap-3"><img loading="lazy" src="assets/icons/google-pay.svg" class="h-7" alt="">UPI</span><span class="text-blue">❃</span>
+    <span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-icon.svg" class="h-8" alt="">Google Search</span><span class="text-blue">❃</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-maps.svg" class="h-8" alt="">Google Maps</span><span class="text-blue">❃</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-ads.svg" class="h-8" alt="">Google Ads</span><span class="text-blue">❃</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/instagram.svg" class="h-8" alt="">Instagram</span><span class="text-blue">❃</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/whatsapp.svg" class="h-8" alt="">WhatsApp</span><span class="text-blue">❃</span><span class="flex items-center gap-3" aria-hidden="true"><img loading="lazy" src="assets/icons/google-pay.svg" class="h-7" alt="">UPI</span><span class="text-blue">❃</span>
   </div>
 </div>
 
@@ -414,7 +402,7 @@
   <div class="mx-auto max-w-7xl px-6 py-28 md:py-36">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div><p class="label">( 09 ) Pricing</p><h2 class="mt-6 text-5xl leading-[.95] md:text-8xl">Pay once. <span class="it">Grow forever.</span></h2></div>
-      <p class="max-w-sm mute">One-time, per project. Every project starts from a <b class="text-[var(--fg)]">₹2,000 base + ₹500 Upfinity deposit</b>. Outside India? We quote in your currency.</p>
+      <p class="max-w-sm mute">One-time, per project. <b class="text-[var(--fg)]">a pre quote</b>. Outside India? We quote in your currency.</p>
     </div>
 
     <!-- plan builder -->
@@ -432,7 +420,7 @@
       <div class="flex flex-col justify-between bg-blue p-8 text-white md:col-span-2 md:p-10" aria-live="polite">
         <div><p class="label !text-white/70">Your plan</p><p id="bPlan" class="mt-2 text-5xl tracking-[-.05em]">Starter</p></div>
         <div><p id="bPrice" class="num text-6xl tracking-[-.06em]">₹3,599</p><p id="bNote" class="mt-1 text-sm text-white/80">one-time · per project</p>
-          <a href="#pay" id="bGo" data-plan="Starter" class="pick magnetic btn mt-6 h-12 bg-black pl-5 pr-1.5 text-white">Book this plan <span class="ar !h-8 !w-8 !bg-white !text-black" aria-hidden="true">↗</span></a></div>
+          <a href="#quote" id="bGo" data-plan="Starter" class="pick magnetic btn mt-6 h-12 bg-black pl-5 pr-1.5 text-white">Book this plan <span class="ar !h-8 !w-8 !bg-white !text-black" aria-hidden="true">↗</span></a></div>
       </div>
     </div>
 
@@ -441,40 +429,57 @@
         <div class="flex items-center justify-between"><h3 class="text-2xl">Starter</h3><span class="label">01</span></div><p class="mt-1 mute">Get your business online</p>
         <p class="num mt-10 text-7xl tracking-[-.06em]">₹3,599</p><p class="mt-2 text-sm sub">one-time · per project</p>
         <ul class="mt-10 flex-1 border-t bl"><li class="border-b bl py-3">Responsive website</li><li class="border-b bl py-3">Basic on-page SEO</li><li class="border-b bl py-3">Call & WhatsApp buttons</li></ul>
-        <a href="#pay" data-plan="Starter" class="pick btn btn-l mt-10 h-12 justify-center">Choose Starter</a>
+        <a href="#quote" data-plan="Starter" class="pick btn btn-l mt-10 h-12 justify-center">Choose Starter</a>
       </div>
       <div class="relative flex flex-col rounded-[28px] p-8 text-white md:p-10" style="background:#0a0a0b">
         <span class="absolute right-8 top-8 rounded-full bg-blue px-3 py-1 text-xs">Most popular</span>
         <h3 class="text-2xl">Growth</h3><p class="mt-1 text-white/60">Website + customers from Google</p>
         <p class="num mt-10 text-7xl tracking-[-.06em]">₹4,649</p><p class="mt-2 text-sm text-white/50">per project + your Google Ads spend</p>
         <ul class="mt-10 flex-1 border-t border-white/10"><li class="border-b border-white/10 py-3">Everything in Starter</li><li class="border-b border-white/10 py-3">Google Ads campaign setup</li><li class="border-b border-white/10 py-3">Local SEO on Google Maps</li><li class="border-b border-white/10 py-3">Monthly strategy call</li></ul>
-        <a href="#pay" data-plan="Growth" class="pick magnetic btn mt-10 h-12 justify-center bg-blue text-white hover:bg-white hover:text-black">Choose Growth →</a>
+        <a href="#quote" data-plan="Growth" class="pick magnetic btn mt-10 h-12 justify-center bg-blue text-white hover:bg-white hover:text-black">Choose Growth →</a>
       </div>
       <div class="flex flex-col rounded-[28px] border bl bgc p-8 md:p-10 spot">
         <div class="flex items-center justify-between"><h3 class="text-2xl">E-commerce</h3><span class="label">03</span></div><p class="mt-1 mute">Sell online</p>
         <p class="num mt-10 text-7xl tracking-[-.06em]">₹7,399</p><p class="mt-2 text-sm sub">up to ₹8,449 by store size</p>
         <ul class="mt-10 flex-1 border-t bl"><li class="border-b bl py-3">Product catalogue & cart</li><li class="border-b bl py-3">Payment gateway</li><li class="border-b bl py-3">SEO-ready product pages</li></ul>
-        <a href="#pay" data-plan="E-commerce" class="pick btn btn-l mt-10 h-12 justify-center">Choose E-commerce</a>
+        <a href="#quote" data-plan="E-commerce" class="pick btn btn-l mt-10 h-12 justify-center">Choose E-commerce</a>
       </div>
     </div>
     <p class="mt-6 text-sm sub">Google Ads spend is paid to Google directly. Low-cost yearly maintenance (AMC) is available for every plan.</p>
 
-    <!-- payment -->
-    <div id="pay" class="mt-16 grid scroll-mt-24 overflow-hidden rounded-[28px] border bl md:grid-cols-5">
-      <div class="bgc p-8 md:col-span-3 md:p-12">
-        <p class="label">Payment · UPI</p>
-        <h3 class="mt-4 text-5xl leading-[.95]">Lock your slot <span class="it">in a minute.</span></h3>
-        <ol class="mt-8 space-y-4">
-          <li class="flex gap-4"><span class="font-mono sub">01</span>Pay the ₹500 Upfinity deposit to the UPI number</li>
-          <li class="flex gap-4"><span class="font-mono sub">02</span><span>Send the screenshot with your plan: <b id="chosenPlan" class="text-blue">not chosen yet</b></span></li>
-          <li class="flex gap-4"><span class="font-mono sub">03</span>We call you to plan week 1</li>
-        </ol>
+    <!-- quote form (replaces the old UPI payment block). Netlify Forms: the form is registered when the site is deployed on Netlify; js/form.js sends it. -->
+    <div id="quote" class="mt-16 grid scroll-mt-24 overflow-hidden rounded-[28px] border bl md:grid-cols-5">
+      <div class="inv flex flex-col justify-between gap-10 p-8 md:col-span-2 md:p-12">
+        <div>
+          <p class="label !text-current opacity-60">Get a quote</p>
+          <h3 class="mt-4 text-5xl leading-[.95]">Tell us what you need. <span class="it !text-blue-ice">We reply fast.</span></h3>
+          <ol class="mt-8 space-y-4">
+            <li class="flex gap-4"><span class="font-mono opacity-50">01</span>Send your details and the plan you like</li>
+            <li class="flex gap-4"><span class="font-mono opacity-50">02</span>We call or message you within 1 business day</li>
+            <li class="flex gap-4"><span class="font-mono opacity-50">03</span>We agree the scope and plan week 1</li>
+          </ol>
+        </div>
+        <p class="text-sm opacity-70">Prefer chat? <a class="underline underline-offset-4" href="https://wa.me/919342099436?text=Hi%20Upfinity!%20I%20want%20a%20quote." target="_blank" rel="noopener">WhatsApp us</a> or <a class="underline underline-offset-4" href="mailto:upfinity.team@gmail.com">email the team</a>.</p>
       </div>
-      <div class="flex flex-col justify-center gap-4 p-8 md:col-span-2 md:p-12 inv">
-        <p class="label !text-current opacity-60">GPay · PhonePe · Paytm · any UPI</p>
-        <p class="num text-5xl tracking-[-.04em]">93420 99436</p>
-        <button id="copy" type="button" class="btn h-12 justify-center border" style="border-color:color-mix(in srgb,var(--invfg) 25%,transparent)">Copy UPI number</button>
-        <a id="waPay" href="https://wa.me/919342099436?text=Hi%20Upfinity!%20I%20paid%20the%20%E2%82%B9500%20deposit.%20Screenshot%20attached." target="_blank" rel="noopener" class="btn h-12 justify-center bg-blue text-white"><img loading="lazy" src="assets/icons/whatsapp.svg" class="h-4" alt="">Send screenshot on WhatsApp</a>
+      <div class="bgc p-8 md:col-span-3 md:p-12">
+        <form id="quoteForm" name="quote" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-upf-form novalidate>
+          <input type="hidden" name="form-name" value="quote" />
+          <p class="sr-only" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" type="text" class="input" placeholder="Your full name" autocomplete="name" required></div>
+            <div class="field"><label for="q-phone">Phone *</label><input id="q-phone" name="phone" type="tel" class="input" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{7,20}" required></div>
+          </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" class="input" placeholder="you@business.com" autocomplete="email" required></div>
+            <div class="field"><label for="q-plan">Plan</label><select id="q-plan" name="plan" class="input"><option>Not sure yet</option><option>Starter</option><option>Growth</option><option>E-commerce</option></select></div>
+          </div>
+          <fieldset class="field mt-5"><legend>What do you need?</legend><div class="flex flex-wrap gap-2"><label class="cursor-pointer"><input type="checkbox" name="services" value="Website" class="chip-in sr-only"><span class="chip">Website</span></label><label class="cursor-pointer"><input type="checkbox" name="services" value="Google Maps" class="chip-in sr-only"><span class="chip">Google Maps</span></label><label class="cursor-pointer"><input type="checkbox" name="services" value="Google Ads" class="chip-in sr-only"><span class="chip">Google Ads</span></label><label class="cursor-pointer"><input type="checkbox" name="services" value="Online store" class="chip-in sr-only"><span class="chip">Online store</span></label><label class="cursor-pointer"><input type="checkbox" name="services" value="Instagram" class="chip-in sr-only"><span class="chip">Instagram</span></label><label class="cursor-pointer"><input type="checkbox" name="services" value="Logo &amp; posters" class="chip-in sr-only"><span class="chip">Logo &amp; posters</span></label></div></fieldset>
+          <div class="field mt-5"><label for="q-msg">About your business</label><textarea id="q-msg" name="message" class="input" placeholder="What do you sell, and what should the site do for you?"></textarea></div>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn btn-k h-12 pl-6 pr-1.5"><span class="btn-label">Send my details</span> <span class="ar !h-8 !w-8" aria-hidden="true">↗</span></button>
+            <p class="form-status text-sm" role="status" aria-live="polite">We usually reply within 1 business day.</p>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -517,12 +522,16 @@
 <!-- ============ FAQ ============ -->
 <section id="faq" class="mx-auto grid max-w-7xl gap-12 px-6 py-28 md:grid-cols-3 md:py-36">
   <div><p class="label">( 12 ) FAQ</p><h2 class="mt-6 text-5xl leading-[.95] md:text-6xl">Questions<span class="it">?</span></h2><p class="mt-6 mute">Something else? <a class="ulink text-[var(--fg)]" href="https://wa.me/919342099436" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>
-  <div class="border-t bl md:col-span-2">
-    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">Is the Digital X-Ray really free?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Yes. Three strengths and three clear fixes for your site or Instagram. You don't have to hire us afterwards.</p></details>
-    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">How does payment work?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Every project has a ₹2,000 base plus a ₹500 Upfinity deposit. Pay by UPI to 93420 99436 (GPay, PhonePe or Paytm).</p></details>
-    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">What's included in the AMC?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Website updates, security and uptime monitoring, hosting support and small content changes through the year.</p></details>
-    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">How long does a website take?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">A standard 5–10 page website usually takes 2–4 weeks from kickoff to launch.</p></details>
-    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">Do you work with clients outside India?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Yes. We work over video calls, WhatsApp and email with businesses anywhere, and quote in your currency.</p></details>
+  <div class="md:col-span-2">
+    <div class="border-t bl">
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">What is the Upfinity Digital X-Ray, and is it really free?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Yes, completely free. Submit your website and/or social accounts, and we'll send back a short report covering three things you're doing well and three clear opportunities — no obligation to work with us afterward.</p></details>
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">How is pricing determined for my project?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">The pricing cards on our website are sample packages to give you a sense of scale. Every real quote is customised — we scope the work around your goals, current setup, and budget before we finalise a number.</p></details>
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">What's included in your AMC (Annual Maintenance Contract)?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Website updates, security and uptime monitoring, hosting support, and small content changes throughout the year — at some of the lowest AMC rates in the industry.</p></details>
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">How often will we meet to discuss progress?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Every client gets a standing monthly meeting where we walk through results in plain language and agree on priorities for the month ahead.</p></details>
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">How long does a typical website project take?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">A standard 5–10 page website usually takes 2–4 weeks from kickoff to launch, depending on how much content and feedback we're waiting on from your side.</p></details>
+    <details class="border-b bl py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-xl">Do you work with businesses outside your local area?<span class="plus text-3xl text-blue transition">+</span></summary><p class="mt-4 max-w-2xl mute">Absolutely — most of our collaboration happens over calls and email, so location isn't a barrier. We're happy to work with businesses anywhere.</p></details>
+    </div>
+    <a href="faq.html" class="ulink mt-8 inline-block text-lg">See all questions →</a>
   </div>
 </section>
 </main>
@@ -537,13 +546,20 @@
       <h2 class="relative mt-6 max-w-4xl text-5xl leading-[.9] md:text-8xl">Let's build something <span class="font-serif italic">people talk about.</span></h2>
       <div class="relative mt-10 flex flex-wrap gap-3">
         <a href="https://wa.me/919342099436?text=Hi%20Upfinity!%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener" class="magnetic btn h-14 bg-white pl-6 pr-2 text-lg text-black">Chat on WhatsApp <span class="ar !bg-black" aria-hidden="true">↗</span></a>
-        <a href="mailto:upfinity.help@gmail.com" class="magnetic btn h-14 border border-white/40 px-6 text-lg hover:bg-white/10">upfinity.help@gmail.com</a>
+        <a href="mailto:upfinity.team@gmail.com" class="magnetic btn h-14 border border-white/40 px-6 text-lg hover:bg-white/10">upfinity.team@gmail.com</a>
       </div>
     </div>
   </div>
   <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 md:grid-cols-4">
-    <div><p class="label">Navigate</p><ul class="mt-4 space-y-2"><li><a class="ulink" href="#services">Services</a></li><li><a class="ulink" href="#work">Work</a></li><li><a class="ulink" href="#pricing">Pricing</a></li><li><a class="ulink" href="#xray">Free X-Ray</a></li></ul></div>
-    <div><p class="label">Talk</p><ul class="mt-4 space-y-2"><li><a class="ulink" href="https://wa.me/919342099436" target="_blank" rel="noopener">WhatsApp</a></li><li><a class="ulink" href="tel:+919342099436">+91 93420 99436</a></li><li><a class="ulink" href="mailto:upfinity.help@gmail.com">Email</a></li></ul></div>
+    <div><p class="label">Navigate</p><ul class="mt-4 space-y-2"><li><a class="ulink" href="#services">Services</a></li><li><a class="ulink" href="#work">Work</a></li><li><a class="ulink" href="#pricing">Pricing</a></li><li><a class="ulink" href="#xray">Free X-Ray</a></li><li><a class="ulink" href="faq.html">FAQ</a></li><li><a class="ulink" href="contact.html">Contact</a></li></ul></div>
+    <div><p class="label">Talk</p>
+      <ul class="mt-4 space-y-2">
+        <li><a class="ulink" href="https://wa.me/917811950588" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="ulink" href="tel:+917811950588">+91 78119 50588</a></li>
+        <li><a class="ulink" href="tel:+919342099436">+91 93420 99436</a></li>
+        <li><a class="ulink" href="mailto:upfinity.team@gmail.com">Email</a></li>
+      </ul>
+    </div>
     <div><p class="label">Follow</p><a class="mt-4 inline-flex items-center gap-2 ulink" href="https://www.instagram.com/upfinity_team/" target="_blank" rel="noopener"><img loading="lazy" src="assets/icons/instagram.svg" class="h-5" alt="">@upfinity_team</a></div>
     <div><p class="label">Based in</p><p class="mt-4">India <span class="sub">· working worldwide</span></p><p class="mt-1 font-mono text-sm sub"><span id="clock2">--:--</span> IST</p></div>
   </div>
@@ -559,6 +575,7 @@
   <a href="#pricing" class="rounded-full bg-blue py-3 text-white">Pricing</a>
 </nav>
 
+<script defer src="js/form.js"></script>
 <script defer src="js/main.js"></script>
 </body>
 </html>

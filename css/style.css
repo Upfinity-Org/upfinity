@@ -12,13 +12,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.05em;text-wrap:balance} p,li{text-wrap
 .label{font:500 11px/1.2 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.025em;color:#217fd9}
 .dark .it{color:#6cc0ff}
-@property --o{syntax:'<length>';inherits:false;initial-value:0px}
-/* hero: orbit rings ripple out from behind the phone, a soft radar sweep turns over them */
-.grid-lines{--rc:color-mix(in srgb,var(--fg) 11%,transparent);background:repeating-radial-gradient(circle at 76% 42%,transparent 0 calc(63px + var(--o)),var(--rc) calc(64px + var(--o)) calc(65px + var(--o)),transparent calc(66px + var(--o)) calc(128px + var(--o)));mask-image:radial-gradient(ellipse 55% 75% at 76% 42%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 55% 75% at 76% 42%,#000 20%,transparent 75%);animation:ripple 8s linear infinite;overflow:hidden}
-@keyframes ripple{to{--o:64px}}
-.grid-lines::after{content:'';position:absolute;left:76%;top:42%;width:150vmax;height:150vmax;translate:-50% -50%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(108,192,255,.05) 320deg,rgba(108,192,255,.28) 359deg,transparent 360deg);border-radius:50%;animation:sweep 14s linear infinite}
-@keyframes sweep{to{rotate:360deg}}
-@media (prefers-reduced-motion:reduce),(max-width:1279px){.grid-lines,.grid-lines::after{animation:none}} /* phones: still rings, saves battery */
 /* keep both hero buttons above the fold on short laptop screens */
 @media (min-width:1280px) and (max-height:860px){#hero>.relative{padding-top:3rem}#heroTitle{margin-top:1.25rem;font-size:6.2rem}}
 .hero-fadeout{position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
@@ -52,9 +45,6 @@ details summary::-webkit-details-marker{display:none} details[open] .plus{rotate
 #cursor span{position:absolute;inset:0;display:grid;place-items:center;font:500 11px "Geist Mono";color:#217fd9;opacity:0;letter-spacing:.1em}
 #cursor.big span{opacity:1}
 @media (pointer:coarse){#cursor{display:none}}
-.mesh{position:absolute;inset:-20% -10% auto;height:85%;pointer-events:none;filter:blur(80px);opacity:.55;background:radial-gradient(40% 50% at 20% 30%,#6cc0ff,transparent 70%),radial-gradient(35% 45% at 75% 20%,#217fd9,transparent 70%),radial-gradient(30% 40% at 55% 60%,#a5e4ff,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
-.dark .mesh{opacity:.32}
-@keyframes drift{to{transform:translate3d(4%,6%,0) scale(1.08)}}
 .spot{position:relative;isolation:isolate}.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(33,127,217,.16),transparent 60%)}.spot:hover::before{opacity:1}
 .paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.word{opacity:1}}
@@ -63,16 +53,39 @@ details summary::-webkit-details-marker{display:none} details[open] .plus{rotate
 #nav{transition:transform .45s cubic-bezier(.7,0,.2,1),box-shadow .3s}
 #nav.scrolled{box-shadow:0 12px 40px -20px rgba(0,0,0,.45)}
 #nav.hide{transform:translateY(-100%)}
-/* hero pointer spotlight */
-.hero-spot{background:radial-gradient(500px circle at var(--hx,70%) var(--hy,40%),rgba(33,127,217,.18),transparent 60%)}
-.phone-tilt{transition:transform .2s ease-out;transform-style:preserve-3d}
 /* compare rows */
 .vs-row{transition:background .3s}.vs-row:hover{background:var(--soft)}
 /* footer wordmark: outlined, fills on hover */
 .wordmark{color:color-mix(in srgb,var(--fg) 7%,transparent);background:linear-gradient(90deg,#217fd9,#6cc0ff) 0 0/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size 1.4s cubic-bezier(.7,0,.2,1),color 1.4s}
 .wordmark:hover,.wordmark.on{background-size:100% 100%;color:transparent}
 
-/* hero: light sweep across the italic word */
-.shine{background:linear-gradient(100deg,#217fd9 30%,#e6f6ff 50%,#217fd9 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4s ease-in-out infinite;padding-right:.08em}
-.dark .shine{background-image:linear-gradient(100deg,#6cc0ff 30%,#fff 50%,#6cc0ff 70%)}
-@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+/* ---------- hero: video background (no animation) ---------- */
+.hero{background:#050608;color:#fff}
+.hero-media{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 70% at 78% 28%,rgba(33,127,217,.34),transparent 70%),radial-gradient(45% 55% at 12% 90%,rgba(108,192,255,.14),transparent 70%),#050608} /* still fallback until the video loads */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,8,.55),rgba(5,6,8,.3) 45%,rgba(5,6,8,.78))} /* keeps the text readable on any video */
+.hero .mute{color:rgba(255,255,255,.8)} .hero .sub,.hero .label{color:rgba(255,255,255,.62)} .hero .bl{border-color:rgba(255,255,255,.2)}
+.hero .it{color:#6cc0ff}
+.hero .bgc{background:rgba(8,10,14,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero-board{background:rgba(255,255,255,.14)}
+.hero-btn-primary{background:#fff;color:#0a0a0b}.hero-btn-primary:hover{background:#217fd9;color:#fff}
+.hero-btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}.hero-btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}} /* motion off: the still gradient stays */
+
+/* ---------- forms (home quote form, contact page) ---------- */
+.field>label,.field>legend{display:block;margin-bottom:.5rem;font:500 11px/1.2 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.field>legend{padding:0}
+.input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:14px;padding:.85rem 1rem;font:inherit;letter-spacing:-.01em;transition:border-color .2s,box-shadow .2s}
+.input::placeholder{color:var(--sub)}
+.input:focus{outline:none;border-color:#217fd9;box-shadow:0 0 0 3px rgba(33,127,217,.22)}
+.input[aria-invalid="true"]{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+textarea.input{min-height:120px;resize:vertical}
+select.input{appearance:none;-webkit-appearance:none;padding-right:2.5rem;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;font-size:.95rem;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--fg)}
+.chip-in:checked+.chip{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip-in:focus-visible+.chip{outline:2px solid #217fd9;outline-offset:2px}
+.form-status{color:var(--mute)} .form-status.ok{color:#16a34a;font-weight:500} .form-status.err{color:#e5484d;font-weight:500}
+.dark .form-status.ok{color:#4ade80}
+button[disabled]{opacity:.6;cursor:wait}
+.navlink[aria-current="page"]{background:var(--soft)}
