@@ -29,10 +29,6 @@ html:not(.dark) .logo-img{filter:invert(1) hue-rotate(180deg)}
 :focus-visible{outline:2px solid #217fd9;outline-offset:3px;border-radius:6px}
 .mask{display:block;overflow:hidden;padding-bottom:.06em}.mask>span{display:inline-block}
 .word{opacity:.14}
-.strike{position:relative;display:inline-block;transition:color .4s}
-.strike::after{content:"";position:absolute;left:-3%;top:54%;height:.09em;width:106%;background:#217fd9;transform:scaleX(var(--s,0));transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.strike.on{--s:1;opacity:.45}
-.stamp{border:2.5px solid #217fd9;color:#217fd9;font:600 13px/1.25 "Geist Mono";letter-spacing:.12em;padding:.7rem 1rem;rotate:-9deg;border-radius:8px;text-align:center}
 .marquee{display:flex;width:max-content;animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 .blink{animation:bk 1.4s steps(1) infinite}@keyframes bk{50%{opacity:0}}
 .row{transition:padding .35s,background .35s}.row:hover{padding-left:1.25rem;background:var(--card)}

@@ -44,11 +44,6 @@ gsap.to('#manifesto .word', { opacity: 1, stagger: .1, ease: 'none', scrollTrigg
 // count-ups
 $$('[data-count]').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('en-IN') }); });
 
-// jargon gets struck out, then the stamp lands
-ScrollTrigger.create({ trigger: '#jargon', start: 'top 60%', once: true, onEnter: () => {
-  $$('#jargon .strike').forEach((s, i) => setTimeout(() => s.classList.add('on'), reduce ? 0 : i * 260));
-  if (!reduce) gsap.from('#stamp', { scale: 2.6, opacity: 0, rotate: -30, duration: .5, delay: 1.7, ease: 'back.out(2)' }); } });
-
 // stacking cards recede
 $$('.stack-card').forEach((c, i, all) => { if (i === all.length - 1) return;
   gsap.to(c, { scale: .93, opacity: .45, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } }); });
@@ -71,9 +66,6 @@ if (fine && !reduce) { const cur = $('#cursor');
 
 // spotlight follows the pointer
 $$('.spot').forEach(c => c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px'); }));
-// launch log prints line by line
-const logLines = ['✓ Design approved on your phone', '✓ Website live · mobile-ready', '✓ Listed on Google Maps', '✓ Google Ads campaign on', '✓ WhatsApp + call buttons wired', '<span class="text-[#6cc0ff]">● Ready. First strategy call booked.</span>'];
-ScrollTrigger.create({ trigger: '#log', start: 'top 85%', once: true, onEnter: () => logLines.forEach((l, i) => setTimeout(() => $('#log').insertAdjacentHTML('beforeend', '<p>' + l + '</p>'), reduce ? 0 : 350 * (i + 1))) });
 
 // before/after
 $('#baRange').oninput = e => { const v = e.target.value; $('#before').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('#handle').style.left = v + '%'; };
@@ -110,8 +102,8 @@ let lastY = 0; const nav = $('#nav');
 addEventListener('scroll', () => { const y = scrollY, n = nav; n.classList.toggle('scrolled', y > 40);
   n.classList.toggle('hide', y > lastY && y > 600 && mm.classList.contains('hidden')); lastY = y; }, { passive: true });
 
-// live India time in nav and footer
-const tick = () => { const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); $('#clock').textContent = t + ' IST'; $('#clock2').textContent = t; };
+// live India time in the footer
+const tick = () => { const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); $('#clock2').textContent = t; };
 tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, 60000 - Date.now() % 60000); // ticks on the minute
 
 
