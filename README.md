@@ -6,7 +6,7 @@ Single-page site for Upfinity (websites, Google Maps, Google Ads, Instagram). St
 ```
 index.html            page markup
 css/style.css         theme tokens (light/dark) and custom components
-css/tailwind.css      built Tailwind utilities (generated, do not edit)
+css/tailwind.css      Built Tailwind utilities (generated, do not edit)
 js/main.js            interactions: theme switch, animations, plan builder, UPI, X-Ray form
 js/vendor/            GSAP, ScrollTrigger, Lenis (local copies, no CDN)
 assets/brand/         logo.png, name.png, favicon.png
