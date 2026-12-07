@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Static marketing site for Upfinity (upfinityteam.com), hosted on Netlify. Plain HTML + vanilla JS + Tailwind; no framework, no bundler, no backend, no tests or linter.
+
+## Commands
+
+- `npm run build`: regenerate `css/tailwind.css` (minified). Run it after adding or changing Tailwind classes in any `*.html` or `js/**/*.js`. The output is committed, so commit it with the change.
+- `npm run dev`: same build in watch mode.
+- `npm run serve`: local static server (`npx serve .`). Opening `index.html` directly also works.
+
+## Architecture
+
+**Pages.** `index.html` (home), `contact.html` and `faq.html` are standalone files. Header, mobile menu and footer markup are copied into each page, not templated: a change to nav or footer must be made in all three.
+
+**Scripts and load order.** All scripts are `defer`, so order in the HTML is execution order.
+- `js/sub.js` runs on every page: theme toggle, mobile menu, hide-on-scroll header, India-time footer clock, year. It expects the elements `#nav #theme #menuBtn #mMenu #clock2 #y` on every page. It is wrapped in a `{ }` block so its `const $` does not clash with `main.js`.
+- `js/form.js` (home and contact): sends any `form[data-upf-form]` to Netlify Forms with `fetch('/')`. The forms are `quote` (home) and `contact`. They need `name` + `data-netlify="true"` in the HTML, plus the `bot-field` honeypot. They only work on a Netlify deploy; locally the request fails and the page shows the failure message, which is expected.
+- `js/main.js` (home only, loaded last): Lenis smooth scroll, GSAP/ScrollTrigger animations, loader timeline, X-Ray form. The X-Ray form goes to WhatsApp (`wa.me`), not Netlify. Code above the `if (!window.gsap ...) throw` guard must work without GSAP; put animation code below it. Respect the `reduce` (prefers-reduced-motion) flag in new animations.
+- GSAP, ScrollTrigger and Lenis are local copies in `js/vendor/` (no CDN). To update them: `npm i -D gsap lenis`, then copy each package's `dist/*.min.js` into `js/vendor/`.
+
+**Theming.** Dark mode is the `.dark` class on `<html>` (Tailwind `darkMode: 'class'`). An inline script in each page's `<head>` applies the saved choice (`localStorage['upf-theme']`) before first paint; that script is duplicated in all three pages. Colors come from CSS variables in `css/style.css` (`--bg`, `--fg`, `--card`, `--line`, `--mute`, …) through small helper classes (`.mute`, `.bgc`, `.bl`, `.inv`, `.btn-k`, …), so most components need no `dark:` variants. Brand blue `#217fd9` is also in `tailwind.config.js`.
+
+**Content that must stay in sync.**
+- Plan prices appear both in the visible plan cards and in the JSON-LD `makesOffer` block in the `index.html` head.
+- `faq.html` has a JSON-LD `FAQPage` block that mirrors the visible FAQ text. Home-page FAQ answers should say the same thing.
+- Phone and email appear in the JSON-LD, `main.js` (`PHONE`), `form.js` (`FALLBACK`) and the page markup.
+
+**Deploy.** Netlify serves the repo root. `netlify.toml` 301-redirects `upfinityteam.netlify.app` to `upfinityteam.com`. `robots.txt` and `sitemap.xml` are hand-maintained: update the sitemap when adding a page. After a deploy, Netlify's Forms tab must list both `quote` and `contact`.
