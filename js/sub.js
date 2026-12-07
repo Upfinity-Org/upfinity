@@ -1,4 +1,6 @@
-// Upfinity: light script for the inner pages (contact, FAQ): theme, mobile menu, header, India clock, year. No animation libraries.
+// Upfinity: shared script for every page: theme, mobile menu, header, India clock, year. No animation libraries.
+// In a block so its names don't clash with js/main.js on the home page.
+{
 const $ = s => document.querySelector(s);
 $('#y').textContent = new Date().getFullYear();
 
@@ -20,3 +22,4 @@ addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('scro
 // live India time in the footer
 const tick = () => { $('#clock2').textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); };
 tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, 60000 - Date.now() % 60000);
+}

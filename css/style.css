@@ -87,8 +87,8 @@ button[disabled]{opacity:.6;cursor:wait}
 .navlink[aria-current="page"]{background:var(--soft)}
 
 /* ---------- hero phone: buttons pop in, a WhatsApp message drops down ---------- */
-.phone-pop{opacity:0;transform:translateY(14px) scale(.96);animation:pop .6s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--d) + 4.2s)} /* +4.2s: after the loader */
-.phone-toast{opacity:0;transform:translateY(-120%);animation:toast 7s ease-in-out 5.4s infinite}
+.phone-pop{opacity:0;transform:translateY(14px) scale(.96);animation:pop .6s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--d) + 2.6s)} /* +2.6s: as the loader opens (first visit) */
+.phone-toast{opacity:0;transform:translateY(-120%);animation:toast 7s ease-in-out 3.8s infinite}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes toast{0%,100%{opacity:0;transform:translateY(-120%)}8%,62%{opacity:1;transform:none}70%{opacity:0;transform:translateY(-120%)}}
 @media (prefers-reduced-motion:reduce){.phone-pop{opacity:1;transform:none}.phone-toast{display:none}}

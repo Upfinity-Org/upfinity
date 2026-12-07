@@ -1,25 +1,28 @@
-// Upfinity: page interactions (theme, smooth scroll, animations, plan builder, quote form shortcuts, X-Ray form). The form itself is js/form.js
+// Upfinity home page: smooth scroll, animations, plan builder, X-Ray form. Theme, menu, header and clock come from js/sub.js (loaded first); the form is js/form.js
 let lenis = null;
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
-$('#y').textContent = new Date().getFullYear();
 const PHONE = '9342099436'; // WhatsApp number used by the X-Ray request
 
-// theme
-const tb = $('#theme'), syncTheme = () => { const d = document.documentElement.classList.contains('dark'); tb.setAttribute('aria-pressed', d); tb.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); };
-tb.onclick = () => { localStorage.setItem('upf-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); syncTheme(); }; syncTheme();
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
 
-// mobile menu
-const mb = $('#menuBtn'), mm = $('#mMenu');
-mb.onclick = () => { const open = !mm.classList.toggle('hidden'); mb.setAttribute('aria-expanded', open); open ? lenis?.stop() : lenis?.start(); };
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.add('hidden'); mb.setAttribute('aria-expanded', false); lenis?.start(); }));
-addEventListener('keydown', e => e.key === 'Escape' && !mm.classList.contains('hidden') && mb.click());
+// mobile menu (opened by sub.js): page does not smooth-scroll behind it
+const mm = $('#mMenu'); new MutationObserver(() => mm.classList.contains('hidden') ? lenis?.start() : lenis?.stop()).observe(mm, { attributeFilter: ['class'] });
 
 // hero background video: reduced-motion visitors get the still gradient instead
 const hv = $('#heroVideo'); if (hv && reduce) hv.pause();
 
-// theme and menu above work without GSAP; stop here if the libraries did not load
+// X-Ray: check, animate scan, send the request on WhatsApp
+$('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').value.trim(), err = $('#xrayErr');
+  const w = url ? window.open('', '_blank') : null; // open the tab during the click so pop-up blockers allow it
+  if (w) w.opener = null; // the new tab cannot redirect this page
+  if (!url) { err.textContent = 'Add your website address or Instagram handle.'; err.hidden = false; $('#xrayUrl').focus(); return; }
+  err.hidden = true; $('#scanStatus').textContent = '● scanning…'; $('#scanBar').style.width = '100%';
+  const wa = 'https://wa.me/91' + PHONE + '?text=' + encodeURIComponent('Hi Upfinity! Please do a free Digital X-Ray of my business: ' + url);
+  if (w) w.location = wa; // new tab goes straight to WhatsApp, no blank wait
+  setTimeout(() => { $('#scanStatus').textContent = '● request ready'; if (!w) location.href = wa; }, 1700); };
+
+// everything above works without GSAP; stop here if the libraries did not load
 if (!window.gsap || !window.ScrollTrigger) { document.getElementById('loader')?.remove(); throw new Error('GSAP failed to load'); }
 gsap.registerPlugin(ScrollTrigger);
 lenis = reduce || !window.Lenis ? null : new Lenis({ lerp: .09 });
@@ -27,14 +30,14 @@ if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => leni
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView(); }));
 
 // loader -> hero
-const lo = { n: 0 }, seen = sessionStorage.getItem('upf-seen'), k = seen ? .5 : 1; sessionStorage.setItem('upf-seen', 1); // repeat visits play a shorter loader instead of skipping it
+const lo = { n: 0 }, seen = sessionStorage.getItem('upf-seen'), k = seen ? .3 : .5; sessionStorage.setItem('upf-seen', 1); // repeat visits play a shorter loader instead of skipping it
 const tl = gsap.timeline();
 if (!reduce) tl.from('.ld-logo', { scale: .6, opacity: 0, duration: 1 * k, ease: 'back.out(2)' })
   .to('#ldWords', { yPercent: -80, duration: 3 * k, ease: 'steps(4)' }, '<')
   .to(lo, { n: 100, duration: 3 * k, ease: 'power2.inOut', onUpdate: () => { const p = lo.n / 100; $('#loadNum').textContent = Math.round(lo.n); $('#ldBar').style.transform = 'scaleX(' + p + ')'; $('#ldRing').style.strokeDashoffset = 289 * (1 - p); } }, '<');
-tl.to('#ldInner', { opacity: 0, y: -20, duration: reduce ? .01 : .6 }, reduce ? '+=0' : '+=.4')
-  .to('.ld-panel:first-child', { yPercent: -100, duration: reduce ? .01 : 1.3, ease: 'expo.inOut' })
-  .to('.ld-panel:nth-child(2)', { yPercent: 100, duration: reduce ? .01 : 1.3, ease: 'expo.inOut' }, '<')
+tl.to('#ldInner', { opacity: 0, y: -20, duration: reduce ? .01 : .6 * k }, reduce ? '+=0' : '+=' + .4 * k)
+  .to('.ld-panel:first-child', { yPercent: -100, duration: reduce ? .01 : 1.3 * k, ease: 'expo.inOut' })
+  .to('.ld-panel:nth-child(2)', { yPercent: 100, duration: reduce ? .01 : 1.3 * k, ease: 'expo.inOut' }, '<')
   .set('#loader', { display: 'none' });
 
 // manifesto words light up
@@ -83,28 +86,9 @@ console.assert(/₹/.test($('#bPrice').textContent) && $('#bNote').textContent, 
 $$('.pick').forEach(a => a.addEventListener('click', () => { const sel = $('#q-plan'); if (sel) sel.value = a.dataset.plan;
   gsap.fromTo('#quote', { boxShadow: '0 0 0 3px #217fd9' }, { boxShadow: '0 0 0 0px #217fd9', duration: 2, delay: .8 }); }));
 
-// X-Ray: check, animate scan, send the request on WhatsApp
-$('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').value.trim(), err = $('#xrayErr');
-  const w = url ? window.open('', '_blank') : null; // open the tab during the click so pop-up blockers allow it
-  if (w) w.opener = null; // the new tab cannot redirect this page
-  if (!url) { err.textContent = 'Add your website address or Instagram handle.'; err.hidden = false; $('#xrayUrl').focus(); return; }
-  err.hidden = true; $('#scanStatus').textContent = '● scanning…'; $('#scanBar').style.width = '100%';
-  const wa = 'https://wa.me/91' + PHONE + '?text=' + encodeURIComponent('Hi Upfinity! Please do a free Digital X-Ray of my business: ' + url);
-  if (w) w.location = wa; // new tab goes straight to WhatsApp, no blank wait
-  setTimeout(() => { $('#scanStatus').textContent = '● request ready'; if (!w) location.href = wa; }, 1700); };
-
 // progress, mobile bar, active nav
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { $('#progress').style.transform = 'scaleX(' + s.progress + ')'; $('#mBar').style.transform = scrollY > innerHeight * .7 ? 'translateY(0)' : ''; } });
 $$('.navlink').forEach(l => { const h = l.getAttribute('href'); if (h && h[0] === '#') ScrollTrigger.create({ trigger: h, start: 'top 50%', end: 'bottom 50%', onToggle: s => l.classList.toggle('on', s.isActive) }); });
-
-// floating nav: shadow once scrolled, hides on scroll down, returns on scroll up
-let lastY = 0; const nav = $('#nav');
-addEventListener('scroll', () => { const y = scrollY, n = nav; n.classList.toggle('scrolled', y > 40);
-  n.classList.toggle('hide', y > lastY && y > 600 && mm.classList.contains('hidden')); lastY = y; }, { passive: true });
-
-// live India time in the footer
-const tick = () => { const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); $('#clock2').textContent = t; };
-tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, 60000 - Date.now() % 60000); // ticks on the minute
 
 
 // before/after: sweep once on first view so people know it moves
