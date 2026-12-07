@@ -12,7 +12,6 @@ css/tailwind.css      built Tailwind utilities (generated, do not edit)
 js/main.js            interactions: theme switch, animations, plan builder, UPI, X-Ray form
 js/vendor/            GSAP, ScrollTrigger, Lenis (local copies, no CDN)
 assets/brand/         logo.png, name.png, favicon.png
-assets/video/         put hero-bg.mp4 here (hero background video)
 assets/icons/         Google, Maps, Ads, Pay, Instagram, WhatsApp icons
 src/tailwind.css      Tailwind entry file
 tailwind.config.js    colours and fonts

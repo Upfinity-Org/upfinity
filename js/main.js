@@ -9,9 +9,6 @@ document.addEventListener('visibilitychange', () => document.body.classList.togg
 // mobile menu (opened by sub.js): page does not smooth-scroll behind it
 const mm = $('#mMenu'); new MutationObserver(() => mm.classList.contains('hidden') ? lenis?.start() : lenis?.stop()).observe(mm, { attributeFilter: ['class'] });
 
-// hero background video: reduced-motion visitors get the still gradient instead
-const hv = $('#heroVideo'); if (hv && reduce) hv.pause();
-
 // X-Ray: check, animate scan, send the request on WhatsApp
 $('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').value.trim(), err = $('#xrayErr');
   const w = url ? window.open('', '_blank') : null; // open the tab during the click so pop-up blockers allow it
@@ -39,6 +36,7 @@ tl.to('#ldInner', { opacity: 0, y: -20, duration: reduce ? .01 : .6 * k }, reduc
   .to('.ld-panel:first-child', { yPercent: -100, duration: reduce ? .01 : 1.3 * k, ease: 'expo.inOut' })
   .to('.ld-panel:nth-child(2)', { yPercent: 100, duration: reduce ? .01 : 1.3 * k, ease: 'expo.inOut' }, '<')
   .set('#loader', { display: 'none' });
+if (!reduce) tl.from('.hero-in', { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }, '-=' + 1.3 * k * .6); // hero rises as the panels open
 
 // manifesto words light up
 const m = $('#manifesto'); m.innerHTML = m.textContent.trim().split(/\s+/).map(w => `<span class="word">${w}</span>`).join(' ');
