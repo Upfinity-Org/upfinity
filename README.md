@@ -13,7 +13,7 @@ js/main.js            home page: animations, plan builder, X-Ray form
 js/sub.js             every page: theme, mobile menu, header, footer clock
 js/form.js            quote and contact forms (Netlify Forms)
 js/currency.js        INR / USD price switch
-js/vendor/            GSAP, ScrollTrigger, Lenis (local copies, no CDN)
+js/vendor/            GSAP, ScrollTrigger (local copies, no CDN)
 assets/brand/         logo.png, name.png, favicon.png, share.jpg (link preview, 1200x630)
 assets/video/         put hero-bg.mp4 here (hero background video)
 assets/icons/         Google, Maps, Ads, Pay, Instagram, WhatsApp icons
@@ -27,7 +27,7 @@ tailwind.config.js    colours and fonts
 
 ## Deploy
 Upload everything except `node_modules/`, `src/`, `package*.json` and `tailwind.config.js`.
-GSAP and Lenis are local copies in `js/vendor/` (from npm; to update: `npm i -D gsap lenis`, then copy their `dist/*.min.js` there). Google Fonts loads from its CDN.
+GSAP is a local copy in `js/vendor/` (from npm; to update: `npm i -D gsap`, then copy their `dist/*.min.js` there). Google Fonts loads from its CDN.
 
 ## Forms (Netlify)
 The home page form is named `quote`, the contact page form `contact`. Netlify registers them on deploy

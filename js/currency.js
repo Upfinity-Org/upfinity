@@ -32,10 +32,10 @@ const show = async (cur, move) => {
     catch { if (want === cur) note.textContent = "Couldn't load today's dollar rate, so prices are still in rupees. Please try again."; return; }
     if (want !== cur) return; // switched back while the rate was loading
   }
-  localStorage.setItem('upf-cur', cur); paint(cur, rate, move);
+  paint(cur, rate, move); try { localStorage.setItem('upf-cur', cur); } catch {}
   note.innerHTML = rate ? `$1 = ₹${rate.inr.toFixed(2)} on ${new Date(rate.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. Dollar prices are approximate. <a class="underline underline-offset-4" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>` : idle;
 };
 
 all('[data-cur]').forEach(b => b.addEventListener('click', () => show(b.dataset.cur, true)));
-if (localStorage.getItem('upf-cur') === 'USD') show('USD');
+try { if (localStorage.getItem('upf-cur') === 'USD') show('USD'); } catch {}
 }

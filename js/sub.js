@@ -6,7 +6,7 @@ $('#y').textContent = new Date().getFullYear();
 
 // theme (same saved choice as the home page)
 const tb = $('#theme'), syncTheme = () => { const d = document.documentElement.classList.contains('dark'); tb.setAttribute('aria-pressed', d); tb.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); };
-tb.onclick = () => { localStorage.setItem('upf-theme', document.documentElement.classList.toggle('dark') ? 'dark' : 'light'); syncTheme(); }; syncTheme();
+tb.onclick = () => { const d = document.documentElement.classList.toggle('dark'); syncTheme(); try { localStorage.setItem('upf-theme', d ? 'dark' : 'light'); } catch {} }; syncTheme(); // storage can be blocked: the button still works
 
 // mobile menu
 const mb = $('#menuBtn'), mm = $('#mMenu');
@@ -18,6 +18,9 @@ addEventListener('keydown', e => e.key === 'Escape' && !mm.classList.contains('h
 let lastY = 0; const nav = $('#nav');
 addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('scrolled', y > 40);
   nav.classList.toggle('hide', y > lastY && y > 400 && mm.classList.contains('hidden')); lastY = y; }, { passive: true });
+
+// smooth scrolling only after load: before that it would stop a link like index.html#pricing from reaching its section
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 500));
 
 // live India time in the footer
 const tick = () => { $('#clock2').textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); };
