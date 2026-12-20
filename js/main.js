@@ -30,7 +30,7 @@ if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => leni
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView(); }));
 
 // loader -> hero
-const lo = { n: 0 }, seen = sessionStorage.getItem('upf-seen'), k = seen ? .3 : .5; sessionStorage.setItem('upf-seen', 1); // repeat visits play a shorter loader instead of skipping it
+const lo = { n: 0 }, seen = sessionStorage.getItem('upf-seen'), k = seen ? .15 : .3; sessionStorage.setItem('upf-seen', 1); // repeat visits play a shorter loader instead of skipping it
 const tl = gsap.timeline();
 if (!reduce) tl.from('.ld-logo', { scale: .6, opacity: 0, duration: 1 * k, ease: 'back.out(2)' })
   .to('#ldWords', { yPercent: -80, duration: 3 * k, ease: 'steps(4)' }, '<')
@@ -47,8 +47,8 @@ gsap.to('#manifesto .word', { opacity: 1, stagger: .1, ease: 'none', scrollTrigg
 // count-ups
 $$('[data-count]').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('en-IN') }); });
 
-// stacking cards recede
-$$('.stack-card').forEach((c, i, all) => { if (i === all.length - 1) return;
+// stacking cards recede (they only stack from 768px up)
+if (matchMedia('(min-width: 768px)').matches) $$('.stack-card').forEach((c, i, all) => { if (i === all.length - 1) return;
   gsap.to(c, { scale: .93, opacity: .45, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } }); });
 $$('.draw').forEach(p => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 85%' } }); });
 
@@ -58,7 +58,7 @@ ScrollTrigger.matchMedia({ '(min-width: 768px)': () => { const w = $('#hwrap'), 
 
 // headings + steps rise
 if (!reduce) $$('main section h2').forEach(h => gsap.from(h, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
-gsap.from('.step', { y: 40, opacity: 0, stagger: .12, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#process .step', start: 'top 85%' } });
+if (!reduce) gsap.from('.step', { y: 40, opacity: 0, stagger: .12, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#process .step', start: 'top 85%' } });
 
 // cursor + magnetic
 if (fine && !reduce) { const cur = $('#cursor');
@@ -76,11 +76,11 @@ $('#baRange').oninput = e => { const v = e.target.value; $('#before').style.clip
 // plan builder
 const build = () => { const s = new Set([...$$('.need:checked')].map(i => i.value));
   const plan = s.has('store') ? 'E-commerce' : (s.has('ads') || s.has('maps')) ? 'Growth' : 'Starter';
-  const num = $(`.pick[data-plan="${plan}"]:not(#bGo)`).parentElement.querySelector('.num'), price = num.textContent, note = num.nextElementSibling.textContent; // the pricing cards are the one source of prices
+  const num = $(`.pick[data-plan="${plan}"]:not(#bGo)`).parentElement.querySelector('.num'), price = num.innerHTML, note = num.nextElementSibling.innerHTML; // the pricing cards are the one source of prices
   if ($('#bPlan').textContent !== plan && !reduce) gsap.fromTo('#bPlan,#bPrice', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .05 });
-  $('#bPlan').textContent = plan; $('#bPrice').textContent = price; $('#bNote').textContent = note; $('#bGo').dataset.plan = plan; };
+  $('#bPlan').textContent = plan; $('#bPrice').innerHTML = price; $('#bNote').innerHTML = note; $('#bGo').dataset.plan = plan; };
 $$('.need').forEach(i => i.addEventListener('change', build)); build();
-console.assert(/₹/.test($('#bPrice').textContent) && $('#bNote').textContent, 'plan builder: price or note not found in the pricing cards');
+console.assert(/[₹$]/.test($('#bPrice').textContent) && $('#bNote').textContent, 'plan builder: price or note not found in the pricing cards');
 
 // plan buttons -> quote form: preselect the plan and flash the form
 $$('.pick').forEach(a => a.addEventListener('click', () => { const sel = $('#q-plan'); if (sel) sel.value = a.dataset.plan;

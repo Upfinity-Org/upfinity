@@ -2,17 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://upfinityteam.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://upfinityteam.com/contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://upfinityteam.com/contact</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://upfinityteam.com/faq.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://upfinityteam.com/faq</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
