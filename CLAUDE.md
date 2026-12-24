@@ -8,6 +8,7 @@ Static marketing site for Upfinity (upfinityteam.com), hosted on Netlify. Plain 
 
 - `npm run build`: regenerate `css/tailwind.css` (minified). Run it after adding or changing Tailwind classes in any `*.html` or `js/**/*.js`. The output is committed, so commit it with the change.
 - `npm run dev`: same build in watch mode.
+- `npm run check`: syntax check of every `js/*.js`. Run it before pushing; Netlify runs it too and a failure blocks the deploy. Add new scripts to it.
 - `npm run serve`: local static server (`npx serve .`). Opening `index.html` directly also works.
 
 ## Architecture

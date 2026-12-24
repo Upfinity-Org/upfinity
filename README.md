@@ -26,7 +26,7 @@ tailwind.config.js    colours and fonts
 - After changing classes: `npm install` once, then `npm run build`.
 
 ## Deploy
-Upload everything except `node_modules/`, `src/`, `package*.json` and `tailwind.config.js`.
+Push to `main`: Netlify runs `npm run check` (script syntax) and publishes the repo root. If the check fails, the old version stays live.
 GSAP is a local copy in `js/vendor/` (from npm; to update: `npm i -D gsap`, then copy their `dist/*.min.js` there). Google Fonts loads from its CDN.
 
 ## Forms (Netlify)

@@ -2,6 +2,7 @@
   "name": "upfinity-site",
   "private": true,
   "scripts": {
+    "check": "node --check js/currency.js && node --check js/form.js && node --check js/main.js && node --check js/sub.js",
     "build": "tailwindcss -i src/tailwind.css -o css/tailwind.css --minify",
     "dev": "tailwindcss -i src/tailwind.css -o css/tailwind.css --watch",
     "serve": "npx serve ."

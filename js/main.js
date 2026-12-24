@@ -22,6 +22,23 @@ $('#xrayForm').onsubmit = e => { e.preventDefault(); const url = $('#xrayUrl').v
   if (w) w.location = wa; // new tab goes straight to WhatsApp, no blank wait
   setTimeout(() => { $('#scanStatus').textContent = '● request ready'; if (!w) location.href = wa; }, 1700); };
 
+// before/after
+const setBA = v => { $('#before').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('#handle').style.left = v + '%'; $('#baRange').value = v; };
+$('#baRange').oninput = e => setBA(e.target.value);
+
+// plan builder
+const build = () => { const s = new Set([...$$('.need:checked')].map(i => i.value));
+  const plan = s.has('store') ? 'E-commerce' : (s.has('ads') || s.has('maps')) ? 'Growth' : 'Starter';
+  const num = $(`.pick[data-plan="${plan}"]:not(#bGo)`).parentElement.querySelector('.num'), price = num.innerHTML, note = num.nextElementSibling.innerHTML; // the pricing cards are the one source of prices
+  if ($('#bPlan').textContent !== plan && !reduce) window.gsap?.fromTo('#bPlan,#bPrice', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .05 });
+  $('#bPlan').textContent = plan; $('#bPrice').innerHTML = price; $('#bNote').innerHTML = note; $('#bGo').dataset.plan = plan; };
+$$('.need').forEach(i => i.addEventListener('change', build)); build();
+console.assert(/[₹$]/.test($('#bPrice').textContent) && $('#bNote').textContent, 'plan builder: price or note not found in the pricing cards');
+
+// plan buttons -> quote form: preselect the plan and flash the form
+$$('.pick').forEach(a => a.addEventListener('click', () => { const sel = $('#q-plan'); if (sel) sel.value = a.dataset.plan;
+  window.gsap?.fromTo('#quote', { boxShadow: '0 0 0 3px #217fd9' }, { boxShadow: '0 0 0 0px #217fd9', duration: 2, delay: .8 }); }));
+
 // everything above works without GSAP; stop here if the libraries did not load
 if (!window.gsap || !window.ScrollTrigger) throw new Error('GSAP failed to load');
 gsap.registerPlugin(ScrollTrigger);
@@ -31,7 +48,7 @@ const m = $('#manifesto'); m.innerHTML = m.textContent.trim().split(/\s+/).map(w
 gsap.to('#manifesto .word', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: m, start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
 // count-ups
-$$('[data-count]').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('en-IN') }); });
+if (!reduce) $$('[data-count]').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('en-IN') }); });
 
 // stacking cards recede (they only stack where Tailwind's `wide` screen applies)
 const WIDE = '(min-width: 768px) and (min-height: 640px)';
@@ -61,28 +78,10 @@ if (fine && !reduce) { const cur = $('#cursor');
 // spotlight follows the pointer
 $$('.spot').forEach(c => c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px'); }));
 
-// before/after
-const setBA = v => { $('#before').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('#handle').style.left = v + '%'; $('#baRange').value = v; };
-$('#baRange').oninput = e => setBA(e.target.value);
-
-// plan builder
-const build = () => { const s = new Set([...$$('.need:checked')].map(i => i.value));
-  const plan = s.has('store') ? 'E-commerce' : (s.has('ads') || s.has('maps')) ? 'Growth' : 'Starter';
-  const num = $(`.pick[data-plan="${plan}"]:not(#bGo)`).parentElement.querySelector('.num'), price = num.innerHTML, note = num.nextElementSibling.innerHTML; // the pricing cards are the one source of prices
-  if ($('#bPlan').textContent !== plan && !reduce) gsap.fromTo('#bPlan,#bPrice', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .05 });
-  $('#bPlan').textContent = plan; $('#bPrice').innerHTML = price; $('#bNote').innerHTML = note; $('#bGo').dataset.plan = plan; };
-$$('.need').forEach(i => i.addEventListener('change', build)); build();
-console.assert(/[₹$]/.test($('#bPrice').textContent) && $('#bNote').textContent, 'plan builder: price or note not found in the pricing cards');
-
-// plan buttons -> quote form: preselect the plan and flash the form
-$$('.pick').forEach(a => a.addEventListener('click', () => { const sel = $('#q-plan'); if (sel) sel.value = a.dataset.plan;
-  gsap.fromTo('#quote', { boxShadow: '0 0 0 3px #217fd9' }, { boxShadow: '0 0 0 0px #217fd9', duration: 2, delay: .8 }); }));
-
 // progress, mobile bar, active nav
 const bar = $('#progress'), mBar = $('#mBar');
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const past = s.scroll() > innerHeight * .7; bar.style.transform = 'scaleX(' + s.progress + ')'; mBar.classList.toggle('!translate-y-0', past); } });
 $$('.navlink').forEach(l => { const h = l.getAttribute('href'); if (h && h[0] === '#') ScrollTrigger.create({ trigger: h, start: 'top 50%', end: 'bottom 50%', onToggle: s => l.classList.toggle('on', s.isActive) }); });
-
 
 // before/after: sweep once on first view so people know it moves
 if (!reduce) ScrollTrigger.create({ trigger: '#ba', start: 'top 70%', once: true, onEnter: () => { const o = { v: 50 };

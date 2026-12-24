@@ -1,3 +1,8 @@
+# a script that does not parse fails the build, so the last good version stays live
+[build]
+  command = "npm run check"
+  publish = "."
+
 [[redirects]]
   from = "https://upfinityteam.netlify.app/*"
   to = "https://upfinityteam.com/:splat"

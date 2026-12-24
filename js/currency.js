@@ -33,7 +33,7 @@ const show = async (cur, move) => {
     if (want !== cur) return; // switched back while the rate was loading
   }
   paint(cur, rate, move); try { localStorage.setItem('upf-cur', cur); } catch {}
-  note.innerHTML = rate ? `$1 = ₹${rate.inr.toFixed(2)} on ${new Date(rate.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. Dollar prices are approximate.;
+  note.innerHTML = rate ? `$1 = ₹${rate.inr.toFixed(2)} on ${new Date(rate.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. Dollar prices are approximate. <a class="underline underline-offset-4" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>` : idle;
 };
 
 all('[data-cur]').forEach(b => b.addEventListener('click', () => show(b.dataset.cur, true)));
